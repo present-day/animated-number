@@ -1,0 +1,163 @@
+.demo-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+/* The README media is shot from these, with a margin of the page around. */
+.demo-capture {
+  display: inline-block;
+  padding: 16px;
+}
+
+.demo-card {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  min-inline-size: 200px;
+  padding: 28px 32px;
+  border-radius: 20px;
+  background: light-dark(#ffffff, #1f2023);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  --an-flip-surface: light-dark(#ffffff, #1f2023);
+}
+
+.demo-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.demo-number {
+  font:
+    700 96px / 1.15 system-ui,
+    sans-serif;
+}
+
+.demo-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.demo-controls button {
+  min-inline-size: 44px;
+  padding: 6px 14px;
+  border: 1px solid light-dark(#d4d3cf, #3a3b40);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* The hero and the dark/light story force their own schemes, whatever the
+   Theme toolbar says, so both tiles show at once. */
+.demo-tile-dark,
+.demo-tile-light {
+  display: grid;
+  place-items: center;
+  min-inline-size: 320px;
+  padding: 36px 48px;
+  border-radius: 28px;
+  background: var(--an-flip-surface);
+}
+
+.demo-tile-dark {
+  color-scheme: dark;
+  --an-flip-surface: #131417;
+  color: #f2f2f4;
+}
+
+.demo-tile-light {
+  color-scheme: light;
+  --an-flip-surface: #f6f5f1;
+  color: #18181b;
+}
+
+.demo-hero {
+  display: inline-flex;
+  gap: 28px;
+  padding: 28px;
+  border-radius: 36px;
+  background: linear-gradient(135deg, #e9e7e1, #c9c7c0);
+}
+
+.demo-hero .demo-number {
+  font-size: 160px;
+}
+
+.demo-fit-box {
+  container-type: inline-size;
+  box-sizing: border-box;
+  inline-size: 360px;
+  min-inline-size: 80px;
+  max-inline-size: 100%;
+  padding: 20px 24px;
+  overflow: hidden;
+  border: 2px dashed light-dark(#b9b8b2, #4a4b50);
+  border-radius: 16px;
+  resize: horizontal;
+  text-align: center;
+}
+
+.demo-fit-box[data-breathe] {
+  resize: none;
+  animation: demo-breathe 4s ease-in-out infinite;
+}
+
+@keyframes demo-breathe {
+  0%,
+  100% {
+    inline-size: 360px;
+  }
+  50% {
+    inline-size: 140px;
+  }
+}
+
+.demo-board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-inline-size: 560px;
+}
+
+.demo-team {
+  container-type: inline-size;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  padding: 20px;
+  border-radius: 24px;
+  color: #fff;
+  background: var(--an-flip-surface);
+}
+
+.demo-team .demo-number {
+  font-size: 120px;
+}
+
+.demo-team[data-team="home"] {
+  --an-flip-surface: #1d4ed8;
+}
+
+.demo-team[data-team="away"] {
+  --an-flip-surface: #b91c1c;
+}
+
+.demo-team .demo-controls button {
+  border-color: rgb(255 255 255 / 0.4);
+}
+
+.demo-note {
+  max-inline-size: 60ch;
+  margin: 0 0 24px;
+  opacity: 0.75;
+}
+
+.demo-capture[data-capture="fit"] {
+  inline-size: 360px;
+}
