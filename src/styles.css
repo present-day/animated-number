@@ -1,0 +1,345 @@
+/*
+ * Public tokens, set on any ancestor (or the number itself) to override.
+ * Defaults are var() fallbacks, so nothing here shadows an inherited value:
+ *   --an-duration      one change                         450ms (the durationMs prop wins)
+ *   --an-flip-surface  the color behind a flip number     Canvas
+ *   --an-flip-tile     the tile color                     currentColor 12% over the surface
+ *   --an-flip-hinge    the gap between the tile halves    max(1px, 0.014em)
+ *   --an-flip-radius   the tile corners                   0.08em
+ * Private ones start with --_an- and may change between versions.
+ */
+
+.an-root {
+  --_an-duration: var(--an-duration, 450ms);
+  /* The width of one digit, in em, that `fit` plans for. A little wider than
+     a tabular digit in the system fonts, so the estimate never overflows. */
+  --_an-cell: 0.64;
+  /* Where an arriving digit's width animation ends; at least a digit wide,
+     so the growth spreads over the whole change instead of its start. */
+  --_an-glyph: 0.64em;
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 1em here is the inherited size. A digit that is still leaving counts
+   until it has gone, so the number grows only once the room is free. The
+   size settles in the first third of a change, before an arriving digit
+   has grown, so the number never runs wider than its box. */
+.an-fit {
+  font-size: min(1em, calc(100cqi / (var(--_an-digits) * var(--_an-cell))));
+  transition: font-size calc(var(--_an-duration) / 3) ease-out;
+}
+
+.an-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.an-slot {
+  position: relative;
+  display: inline-block;
+}
+
+.an-sizer {
+  visibility: hidden;
+}
+
+.an-layer {
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  text-align: start;
+}
+
+/* Width grows from nothing as a digit appears (9 → 10) and shrinks as one
+   leaves (10 → 9), so the digits beside it glide instead of jumping. The
+   arriving one lets go of its max-width when done, in case a font's digit
+   is wider than the planned glyph width. */
+.an-enter {
+  animation: an-grow var(--_an-duration) cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+.an-exit {
+  animation: an-shrink var(--_an-duration) cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.an-enter,
+.an-exit {
+  clip-path: inset(-0.5em 0);
+}
+
+@keyframes an-grow {
+  from {
+    max-width: 0;
+  }
+  to {
+    max-width: var(--_an-glyph);
+  }
+}
+
+@keyframes an-shrink {
+  from {
+    max-width: var(--_an-glyph);
+  }
+  to {
+    max-width: 0;
+  }
+}
+
+/* fade */
+
+/* The old digit holds on while the new one comes up quickly, so the number
+   never dims to two half-faded digits in the middle. */
+.an-fade .an-out {
+  animation: an-fade-out var(--_an-duration) cubic-bezier(0.6, 0, 0.8, 0.4) both;
+}
+
+.an-fade .an-in {
+  animation: an-fade-in var(--_an-duration) cubic-bezier(0.2, 0.6, 0.4, 1) both;
+}
+
+@keyframes an-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes an-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* roll: the window is the digit's own line box, padded sideways so the
+   glyph's overhang is not cut, with soft top and bottom edges. */
+
+.an-roll .an-animating {
+  padding: 0 0.12em;
+  margin: 0 -0.12em;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 14%,
+    #000 86%,
+    transparent 100%
+  );
+}
+
+.an-roll .an-animating.an-enter,
+.an-roll .an-animating.an-exit {
+  clip-path: none;
+}
+
+.an-roll .an-animating .an-out,
+.an-roll .an-animating .an-in {
+  animation-duration: var(--_an-duration);
+  animation-timing-function: cubic-bezier(0.3, 1.25, 0.5, 1);
+  animation-fill-mode: both;
+}
+
+.an-roll [data-direction="up"] .an-out {
+  animation-name: an-roll-out-up;
+}
+
+.an-roll [data-direction="up"] .an-in {
+  animation-name: an-roll-in-up;
+}
+
+.an-roll [data-direction="down"] .an-out {
+  animation-name: an-roll-out-down;
+}
+
+.an-roll [data-direction="down"] .an-in {
+  animation-name: an-roll-in-down;
+}
+
+@keyframes an-roll-out-up {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes an-roll-in-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes an-roll-out-down {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes an-roll-in-down {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+/* flip: each digit is a split-flap card. Two halves of a tile, a hinge gap
+   between them, and on a change the top half folds down toward the viewer to
+   show the new digit. The tile must be opaque or the new digit shows through
+   the falling flap, so it is mixed from the text color and the surface behind
+   the number. Sizes are in em so the card looks the same at any font size. */
+
+.an-flip {
+  --_an-cell: 0.74;
+  --_an-hinge: var(--an-flip-hinge, max(1px, 0.014em));
+  --_an-radius: var(--an-flip-radius, 0.08em);
+  /* How far the tile stops short of the line box, top and bottom. */
+  --_an-tile-trim: 0.07em;
+  --_an-tile: var(
+    --an-flip-tile,
+    color-mix(in srgb, currentColor 12%, var(--an-flip-surface, Canvas))
+  );
+  letter-spacing: normal;
+}
+
+.an-flip .an-slot {
+  padding: 0 0.035em;
+  margin: 0 0.02em;
+  perspective: 4em;
+}
+
+.an-flip .an-enter {
+  animation-name: an-grow-tile;
+}
+
+.an-flip .an-exit {
+  animation-name: an-shrink-tile;
+}
+
+@keyframes an-grow-tile {
+  from {
+    max-width: 0;
+    padding-inline: 0;
+    margin-inline: 0;
+  }
+  to {
+    max-width: var(--_an-glyph);
+  }
+}
+
+@keyframes an-shrink-tile {
+  from {
+    max-width: var(--_an-glyph);
+  }
+  to {
+    max-width: 0;
+    padding-inline: 0;
+    margin-inline: 0;
+  }
+}
+
+.an-face {
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  text-align: center;
+  background: var(--_an-tile);
+  backface-visibility: hidden;
+}
+
+.an-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+}
+
+.an-top {
+  clip-path: inset(
+    var(--_an-tile-trim) 0 calc(50% + var(--_an-hinge) / 2) 0 round
+      var(--_an-radius) var(--_an-radius) 0 0
+  );
+}
+
+.an-bottom {
+  clip-path: inset(
+    calc(50% + var(--_an-hinge) / 2) 0 var(--_an-tile-trim) 0 round 0 0
+      var(--_an-radius) var(--_an-radius)
+  );
+}
+
+/* The lower half sits a little in the upper one's shadow, as on a real board. */
+.an-bottom::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.1), transparent 45%);
+}
+
+.an-flap-top {
+  transform-origin: 50% 50%;
+  animation: an-flap-top calc(var(--_an-duration) / 2)
+    cubic-bezier(0.5, 0, 0.9, 0.5) both;
+}
+
+.an-flap-top::after {
+  animation: an-shade-in calc(var(--_an-duration) / 2) ease-in both;
+}
+
+.an-flap-bottom {
+  transform-origin: 50% 50%;
+  animation: an-flap-bottom calc(var(--_an-duration) / 2)
+    cubic-bezier(0.2, 0.6, 0.35, 1.25) calc(var(--_an-duration) / 2) both;
+}
+
+.an-flap-bottom::after {
+  animation: an-shade-out calc(var(--_an-duration) / 2) ease-out
+    calc(var(--_an-duration) / 2) both;
+}
+
+@keyframes an-flap-top {
+  from {
+    transform: rotateX(0deg);
+  }
+  to {
+    transform: rotateX(-90deg);
+  }
+}
+
+@keyframes an-flap-bottom {
+  from {
+    transform: rotateX(90deg);
+  }
+  to {
+    transform: rotateX(0deg);
+  }
+}
+
+@keyframes an-shade-in {
+  to {
+    opacity: 0.25;
+  }
+}
+
+@keyframes an-shade-out {
+  from {
+    opacity: 0.25;
+  }
+  70% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .an-root,
+  .an-root * {
+    /* biome-ignore lint/complexity/noImportantStyles: must beat every variant rule, whatever its specificity */
+    animation: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: as above */
+    transition: none !important;
+  }
+}
