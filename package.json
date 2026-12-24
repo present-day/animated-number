@@ -2,6 +2,7 @@
   "name": "@present-day/animated-number",
   "version": "0.1.2",
   "description": "A React number that animates each digit that changes: fade, roll, or split-flap flip. CSS only.",
+  "type": "commonjs",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
@@ -38,6 +39,7 @@
     "test:strict": "REACT_STRICT=1 vitest run",
     "test:watch": "vitest",
     "test:size": "node scripts/size.mjs",
+    "test:package": "node scripts/package.mjs",
     "test:e2e": "playwright test --config e2e"
   },
   "keywords": [
@@ -68,6 +70,7 @@
     "react-dom": ">=18.0.0"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.6",
     "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.11",
     "@playwright/test": "1.66.0",
@@ -80,6 +83,7 @@
     "@types/react-dom": "19.3.0",
     "esbuild": "0.28.2",
     "jsdom": "31.3.0",
+    "publint": "0.3.25",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "storybook": "11.0.6",
