@@ -156,6 +156,7 @@ The first render is the same on the server and the client, so it hydrates withou
 bun run storybook   # http://localhost:6006 (toolbar: Theme)
 bun run test
 bun run build
+bunx playwright install --with-deps   # once, for the e2e browsers
 bun run test:e2e    # Chromium, Firefox and WebKit, against the build
 bun run test:size   # gzipped size against the budget in scripts/size.mjs
 ```
