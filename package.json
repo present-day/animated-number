@@ -1,6 +1,6 @@
 {
   "name": "@present-day/animated-number",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "A React number that animates each digit that changes: fade, roll, or split-flap flip. CSS only.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
