@@ -69,7 +69,8 @@ export function AnimatedNumber({
     gen: 0,
     slots: settledSlots(value),
   }))
-  if (track.value !== value) {
+  // Not `!==`: NaN never equals itself, so this would set state forever.
+  if (!Object.is(track.value, value)) {
     const gen = track.gen + 1
     setTrack({
       value,

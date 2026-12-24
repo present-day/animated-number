@@ -219,6 +219,17 @@ describe('AnimatedNumber values', () => {
     expect(visibleDigits(container)).not.toContain('-')
   })
 
+  it('shows NaN rather than crashing, and recovers from it', () => {
+    const { container, rerender } = render(
+      <AnimatedNumber value={Number.NaN} variant="fade" />,
+    )
+    expect(readable(container)).toBe('NaN')
+    rerender(<AnimatedNumber value={12} variant="fade" />)
+    expect(readable(container)).toBe('12')
+    rerender(<AnimatedNumber value={Number.NaN} variant="fade" />)
+    expect(readable(container)).toBe('NaN')
+  })
+
   it('moves only the changed digits of a six-digit value', () => {
     const { container, rerender } = render(
       <AnimatedNumber value={199999} variant="fade" />,
