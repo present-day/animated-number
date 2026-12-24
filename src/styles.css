@@ -29,6 +29,11 @@
    has grown, so the number never runs wider than its box. */
 .an-fit {
   font-size: min(1em, calc(100cqi / (var(--_an-digits) * var(--_an-cell))));
+}
+/* Only once the value has changed: Firefox resolves cqi against the container
+   a pass late, so a transition from the start would shrink the number into
+   place on load. */
+.an-fit[data-changed] {
   transition: font-size calc(var(--_an-duration) / 3) ease-out;
 }
 
