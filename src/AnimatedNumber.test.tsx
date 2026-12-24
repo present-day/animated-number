@@ -139,6 +139,17 @@ describe('AnimatedNumber fit', () => {
     return container.firstElementChild as HTMLElement
   }
 
+  it('marks the number as changed only after its value has changed', () => {
+    const { container, rerender } = render(
+      <AnimatedNumber value={99} variant="fade" fit />,
+    )
+    expect(root(container).hasAttribute('data-changed')).toBe(false)
+    rerender(<AnimatedNumber value={99} variant="fade" fit />)
+    expect(root(container).hasAttribute('data-changed')).toBe(false)
+    rerender(<AnimatedNumber value={100} variant="fade" fit />)
+    expect(root(container).hasAttribute('data-changed')).toBe(true)
+  })
+
   it('plans for every digit on screen, a leaving one included', () => {
     const { container, rerender } = render(
       <AnimatedNumber value={99} variant="flip" fit />,

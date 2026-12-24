@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Animated number test page</title>
+    <style>
+      body {
+        margin: 24px;
+        font: 16px system-ui;
+      }
+      .numbers {
+        margin-top: 24px;
+        font: 700 96px system-ui;
+      }
+      .numbers > div {
+        display: block;
+        width: max-content;
+        max-width: 100%;
+      }
+      .numbers[data-fit] > div {
+        container-type: inline-size;
+        width: auto;
+        max-width: none;
+        outline: 1px dashed;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="root"></main>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

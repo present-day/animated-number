@@ -91,6 +91,7 @@ export function AnimatedNumber({
   return (
     <span
       className={cx('an-root', `an-${variant}`, fit && 'an-fit', className)}
+      data-changed={track.gen > 0 ? '' : undefined}
       style={style as CSSProperties}
     >
       <span className="an-sr-only">{value}</span>
