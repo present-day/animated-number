@@ -165,7 +165,7 @@ The README animations are frame-by-frame captures of the Storybook stories, at 2
 
 ## Publishing (maintainers)
 
-Bump `version`, then push a `vX.Y.Z` tag; `publish-npm.yml` runs the checks and publishes with npm trusted publishing (OIDC, no token).
+Commits on `main` that start with `fix:` or `feat:` keep a release pull request open, with the next version and `CHANGELOG.md`. Merging it tags the release and publishes it from the same `publish-npm.yml` run, through npm trusted publishing (OIDC, no token). The release pull request is opened by GitHub Actions, so CI does not run on it; `main` has already passed. A `vX.Y.Z` tag pushed by hand still publishes.
 
 ## License
 
