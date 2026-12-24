@@ -12,8 +12,9 @@
 .an-root {
   --_an-duration: var(--an-duration, 450ms);
   /* The width of one digit, in em, that `fit` plans for. A little wider than
-     a tabular digit in the system fonts, so the estimate never overflows. */
-  --_an-cell: 0.64;
+     a tabular digit in the system fonts, so the estimate never overflows. The
+     widest is Apple's: 0.65 in bold at large sizes, 0.688 in black at 32px. */
+  --_an-cell: 0.69;
   /* Where an arriving digit's width animation ends; at least a digit wide,
      so the growth spreads over the whole change instead of its start. */
   --_an-glyph: 0.64em;
@@ -198,7 +199,8 @@
    the number. Sizes are in em so the card looks the same at any font size. */
 
 .an-flip {
-  --_an-cell: 0.74;
+  /* The digit's cell plus the tile's padding and margins. */
+  --_an-cell: 0.8;
   --_an-hinge: var(--an-flip-hinge, max(1px, 0.014em));
   --_an-radius: var(--an-flip-radius, 0.08em);
   /* How far the tile stops short of the line box, top and bottom. */

@@ -215,7 +215,9 @@ test('fit sizes the number before the first paint, with no resize after', async 
   const sizes = await page.evaluate(
     () => (window as never as { sizes: string[] }).sizes,
   )
-  expect(new Set(sizes)).toEqual(new Set(['81.25px']))
+  expect(new Set(sizes).size).toBe(1)
+  // Five digits of 0.69em in 260px.
+  expect(Number.parseFloat(sizes[0] ?? '')).toBeCloseTo(260 / (5 * 0.69), 1)
 })
 
 test('fit never grows the number past the inherited size', async ({ page }) => {
